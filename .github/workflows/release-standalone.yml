@@ -1,0 +1,26 @@
+name: Release standalone smd-cli
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux-x64
+          - os: macos-latest
+            target: darwin-x64
+          - os: windows-latest
+            target: win-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@v4
+      - run: bun build --compile scripts/source-map-discovery.ts --outfile dist/smd-${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smd-${{ matrix.target }}
+          path: dist/smd-${{ matrix.target }}${{ matrix.os == 'windows-latest' && '.exe' || '' }}

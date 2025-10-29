@@ -1,0 +1,34 @@
+[install]
+# Bun v1.3 - Isolated package management
+cache = true
+isolated = true  # Default in v1.3 - secure dependencies
+frozenLockfile = true  # Prevent drift
+registry = "https://registry.npmjs.org"
+
+[workspaces]
+# Syndicate workspaces
+agents = "./agents"
+datapipe = "./datapipe"
+analytics = "./analytics"
+ops = "./ops"
+
+[catalogs]
+# Secure catalogs for trusted packages
+trusted = "https://registry.npmjs.org"
+internal = "./packages"
+
+[run]
+# Auto-watch for development
+watch = true
+hot = true
+
+[build]
+# EXE compilation settings
+target = "bun"
+minify = true
+sourcemap = "external"
+
+[define]
+# Environment variables
+NODE_ENV = "production"
+BUN_VERSION = "1.3"
